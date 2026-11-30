@@ -16,14 +16,14 @@
   },
   "dependencies": {
     "@astrojs/vercel": "^11.0.22",
-    "@vercel/speed-insights": "^2.1.0",
+    "@vercel/speed-insights": "^2.1.1",
     "astro": "^7.4.13"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@tailwindcss/vite": "^4.3.5",
-    "oxfmt": "^0.79.0",
-    "oxlint": "^1.94.0",
+    "oxfmt": "^0.80.0",
+    "oxlint": "^1.95.0",
     "playwright": "^1.65.1",
     "tailwindcss": "^4.3.5"
   },
