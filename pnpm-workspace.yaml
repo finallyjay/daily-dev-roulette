@@ -10,3 +10,9 @@ overrides:
   # which pnpm ignores — moved here after the pnpm migration. Scoped to the
   # 6.x copy; the caret keeps it below 7. Drop once routing-utils moves on.
   path-to-regexp@6: "^6.3.0"
+  # tar 7.x is pulled by @mapbox/node-pre-gyp (via @vercel/nft, build only)
+  # and is flagged by GHSA-25mm-r35j-6hgm, GHSA-98v3-7xjr-fg83,
+  # GHSA-6wwr-g865-f46r and GHSA-72fp-85cc-g945, fixed only in tar 8.0.0.
+  # node-pre-gyp 2.0.3 (latest) still asks for ^7. tar 8 keeps a CommonJS
+  # export. Scoped to the 7.x copy; drop once node-pre-gyp moves to tar 8.
+  tar@7: "^8.0.5"
