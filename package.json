@@ -15,16 +15,16 @@
     "test": "playwright test"
   },
   "dependencies": {
-    "@astrojs/vercel": "^12.0.1",
+    "@astrojs/vercel": "^12.0.2",
     "@vercel/speed-insights": "^2.1.1",
-    "astro": "^7.5.0"
+    "astro": "^7.5.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
-    "playwright": "^1.66.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "playwright": "^1.66.1",
     "tailwindcss": "^4.3.5"
   },
   "devEngines": {
