@@ -26,7 +26,11 @@ const name = profile?.name || profile?.username || "stranger";
     <p class="kicker">★ ★ ★ &nbsp; THE TERRITORY OF &nbsp; ★ ★ ★</p>
     <h1>daily.dev Roulette</h1>
     <p class="tagline">
-      {profile ? <>Well howdy, {name}. The outlaws are restless.</> : "Round up your forgotten bookmarks. Read 'em or bury 'em."}
+      {profile ? (
+        <>Well howdy, {name}. The outlaws are restless.</>
+      ) : (
+        "Round up your forgotten bookmarks. Read 'em or bury 'em."
+      )}
     </p>
   </div>
 
@@ -38,13 +42,18 @@ const name = profile?.name || profile?.username || "stranger";
     <span class="nail bl" aria-hidden="true"></span>
     <span class="nail br" aria-hidden="true"></span>
 
-    <p class="notice-top" id="notice-title">WANTED</p>
+    <p class="notice-top" id="notice-title">
+      WANTED
+    </p>
     <p class="notice-rule">— dead or read —</p>
 
     <div class="mini-cylinder" aria-hidden="true">
-      <span class="h" style="--i:0"></span><span class="h" style="--i:1"></span>
-      <span class="h" style="--i:2"></span><span class="h" style="--i:3"></span>
-      <span class="h" style="--i:4"></span><span class="h" style="--i:5"></span>
+      <span class="h" style="--i: 0"></span>
+      <span class="h" style="--i: 1"></span>
+      <span class="h" style="--i: 2"></span>
+      <span class="h" style="--i: 3"></span>
+      <span class="h" style="--i: 4"></span>
+      <span class="h" style="--i: 5"></span>
       <span class="hub"></span>
     </div>
 
@@ -54,7 +63,9 @@ const name = profile?.name || profile?.username || "stranger";
           <b id="bm-count">…</b>
           <span>outlaws loose in your bookmarks</span>
         </p>
-        <a href="/roulette" class="btn-primary draw no-underline text-center">🤠 Draw</a>
+        <a href="/roulette" class="btn-primary draw no-underline text-center">
+          🤠 Draw
+        </a>
         <p class="alt">
           or <a href="/roulette?demo=1">▶ warm up in the Demo</a> — fake bookmarks, nothing deleted
         </p>
@@ -64,13 +75,20 @@ const name = profile?.name || profile?.username || "stranger";
         <h2 class="mode-name">Bookmarks Roulette</h2>
         <p class="pitch">
           Every link you saved "for later" and never opened. Spin the cylinder and one comes up:{" "}
-          <b>spare it</b> and go read it, or <b>pull the trigger</b> and it's gone from daily.dev. For good.
+          <b>spare it</b> and go read it, or <b>pull the trigger</b> and it's gone from daily.dev.
+          For good.
         </p>
 
         <ol class="steps">
-          <li><span>I</span>Spin</li>
-          <li><span>II</span>Face the outlaw</li>
-          <li><span>III</span>Read 'em or bury 'em</li>
+          <li>
+            <span>I</span>Spin
+          </li>
+          <li>
+            <span>II</span>Face the outlaw
+          </li>
+          <li>
+            <span>III</span>Read 'em or bury 'em
+          </li>
         </ol>
 
         <div class="ledger">
@@ -78,24 +96,45 @@ const name = profile?.name || profile?.username || "stranger";
             <>
               <p class="ledger-label">Sign the sheriff's ledger</p>
               <a href="/api/auth/login" class="official-signin" id="oauth-signin">
-                <img src="/brand/daily-dev-signin-black-rounded.svg" alt="Sign in with daily.dev" width="205" height="40" />
+                <img
+                  src="/brand/daily-dev-signin-black-rounded.svg"
+                  alt="Sign in with daily.dev"
+                  width="205"
+                  height="40"
+                />
               </a>
-              <p class="fine">No Plus needed. Your keys ride in a secure cookie for this session; we keep nothing.</p>
+              <p class="fine">
+                No Plus needed. Your keys ride in a secure cookie for this session; we keep nothing.
+              </p>
             </>
           )}
           {tokenSignin && (
             <TokenWrap class="token-form">
               {oauth && <summary class="fine">Rather paste an API token?</summary>}
               <p class="fine">
-                Paste your daily.dev API token (<a href="https://app.daily.dev/settings/api" target="_blank" rel="noopener">Settings → API</a>).
-                It stays in a secure cookie, only for your session.
+                Paste your daily.dev API token (
+                <a href="https://app.daily.dev/settings/api" target="_blank" rel="noopener">
+                  Settings → API
+                </a>
+                ). It stays in a secure cookie, only for your session.
               </p>
-              <label for="token" class="sr-only">daily.dev API token</label>
-              <input type="password" id="token" placeholder="daily.dev API token" autocomplete="off" />
-              <button class={oauth ? "btn-ghost w-full" : "btn-primary"} id="signin">Sign in</button>
+              <label for="token" class="sr-only">
+                daily.dev API token
+              </label>
+              <input
+                type="password"
+                id="token"
+                placeholder="daily.dev API token"
+                autocomplete="off"
+              />
+              <button class={oauth ? "btn-ghost w-full" : "btn-primary"} id="signin">
+                Sign in
+              </button>
             </TokenWrap>
           )}
-          <p class="error" id="login-error" role="alert" aria-live="assertive">{loginError}</p>
+          <p class="error" id="login-error" role="alert" aria-live="assertive">
+            {loginError}
+          </p>
         </div>
 
         <a href="/roulette?demo=1" class="demo-link">
@@ -105,7 +144,9 @@ const name = profile?.name || profile?.username || "stranger";
       </>
     )}
 
-    <span class="stamp" aria-hidden="true">{profile ? "OPEN SEASON" : "REWARD: A CLEAN BACKLOG"}</span>
+    <span class="stamp" aria-hidden="true">
+      {profile ? "OPEN SEASON" : "REWARD: A CLEAN BACKLOG"}
+    </span>
   </section>
 
   <p class="coming reveal r3">— more duels comin' to town —</p>
@@ -117,7 +158,9 @@ const name = profile?.name || profile?.username || "stranger";
   const login = new URL(location.href).searchParams.get("login");
   if (login) {
     if (login === "ok") {
-      try { localStorage.removeItem("ddr_progress"); } catch {}
+      try {
+        localStorage.removeItem("ddr_progress");
+      } catch {}
     }
     history.replaceState(null, "", "/");
   }
@@ -127,7 +170,10 @@ const name = profile?.name || profile?.username || "stranger";
     const token = (document.getElementById("token") as HTMLInputElement).value.trim();
     const err = document.getElementById("login-error")!;
     err.textContent = "";
-    if (!token) { err.textContent = "Paste a token first, partner."; return; }
+    if (!token) {
+      err.textContent = "Paste a token first, partner.";
+      return;
+    }
     (signin as HTMLButtonElement).disabled = true;
     try {
       const res = await fetch("/api/auth", {
@@ -136,7 +182,9 @@ const name = profile?.name || profile?.username || "stranger";
         body: JSON.stringify({ token }),
       });
       if (!res.ok) throw new Error((await res.json()).error || "Sign-in failed");
-      try { localStorage.removeItem("ddr_progress"); } catch {}
+      try {
+        localStorage.removeItem("ddr_progress");
+      } catch {}
       window.location.href = "/";
     } catch (e: any) {
       err.textContent = String(e.message || e);
@@ -156,7 +204,9 @@ const name = profile?.name || profile?.username || "stranger";
         const n = d.count ?? 0;
         countEl.textContent = d.exact ? String(n) : `${n}+`;
       })
-      .catch(() => { countEl.textContent = "?"; });
+      .catch(() => {
+        countEl.textContent = "?";
+      });
   }
 </script>
 
@@ -180,7 +230,7 @@ const name = profile?.name || profile?.username || "stranger";
     color: var(--ink);
     /* aged paper: warm center, foxed edges, a faint fold line */
     background:
-      linear-gradient(90deg, transparent 49.6%, rgba(116, 96, 63, 0.10) 50%, transparent 50.4%),
+      linear-gradient(90deg, transparent 49.6%, rgba(116, 96, 63, 0.1) 50%, transparent 50.4%),
       radial-gradient(ellipse at 50% 35%, var(--paper-hi) 0%, var(--paper) 62%, #d8c69c 100%);
     border-radius: 2px;
     box-shadow:
@@ -204,10 +254,22 @@ const name = profile?.name || profile?.username || "stranger";
     background: radial-gradient(circle at 35% 30%, #e8e2d4, #7a766c 55%, #2c2a26);
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
   }
-  .nail.tl { top: 16px; left: 16px; }
-  .nail.tr { top: 16px; right: 16px; }
-  .nail.bl { bottom: 16px; left: 16px; }
-  .nail.br { bottom: 16px; right: 16px; }
+  .nail.tl {
+    top: 16px;
+    left: 16px;
+  }
+  .nail.tr {
+    top: 16px;
+    right: 16px;
+  }
+  .nail.bl {
+    bottom: 16px;
+    left: 16px;
+  }
+  .nail.br {
+    bottom: 16px;
+    right: 16px;
+  }
 
   .notice-top {
     font-family: var(--font-display);
@@ -236,13 +298,23 @@ const name = profile?.name || profile?.username || "stranger";
     height: 92px;
     margin: 0 auto 1rem;
     border-radius: 50%;
-    background: radial-gradient(circle at 38% 32%, #5a5a60 0%, #34343a 38%, #1c1c20 72%, #0d0d10 100%);
+    background: radial-gradient(
+      circle at 38% 32%,
+      #5a5a60 0%,
+      #34343a 38%,
+      #1c1c20 72%,
+      #0d0d10 100%
+    );
     border: 4px solid;
     border-color: var(--brass-hi) var(--brass) #6e4f17 var(--brass);
-    box-shadow: 0 0 0 2px #0c0c0e, 0 8px 18px rgba(0, 0, 0, 0.45);
+    box-shadow:
+      0 0 0 2px #0c0c0e,
+      0 8px 18px rgba(0, 0, 0, 0.45);
     animation: idle 14s linear infinite;
   }
-  .notice:hover .mini-cylinder { animation-duration: 1.6s; }
+  .notice:hover .mini-cylinder {
+    animation-duration: 1.6s;
+  }
   .mini-cylinder .h {
     position: absolute;
     top: 50%;
@@ -267,7 +339,11 @@ const name = profile?.name || profile?.username || "stranger";
     border-radius: 50%;
     background: radial-gradient(circle at 38% 32%, #d8d8de, #6a6a70 60%, #2a2a2e);
   }
-  @keyframes idle { to { transform: rotate(360deg); } }
+  @keyframes idle {
+    to {
+      transform: rotate(360deg);
+    }
+  }
 
   .mode-name {
     font-family: var(--font-display);
@@ -282,7 +358,9 @@ const name = profile?.name || profile?.username || "stranger";
     max-width: 34ch;
     color: #3d2f1f;
   }
-  .pitch b { color: var(--blood); }
+  .pitch b {
+    color: var(--blood);
+  }
 
   .steps {
     list-style: none;
@@ -324,12 +402,27 @@ const name = profile?.name || profile?.username || "stranger";
     display: inline-block;
     border-radius: 6px;
     box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
-    transition: transform 0.08s ease, box-shadow 0.15s ease;
+    transition:
+      transform 0.08s ease,
+      box-shadow 0.15s ease;
   }
-  .official-signin img { display: block; height: 46px; width: auto; }
-  .official-signin:hover { transform: translateY(-1px); box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35); }
-  .official-signin:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
-  .official-signin:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+  .official-signin img {
+    display: block;
+    height: 46px;
+    width: auto;
+  }
+  .official-signin:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  }
+  .official-signin:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+  }
+  .official-signin:focus-visible {
+    outline: 3px solid var(--rust);
+    outline-offset: 3px;
+  }
 
   .fine {
     font-family: var(--font-type);
@@ -339,12 +432,27 @@ const name = profile?.name || profile?.username || "stranger";
     margin: 0.7rem auto 0;
     max-width: 38ch;
   }
-  .fine a { color: var(--rust); font-weight: 700; }
-  details.token-form summary { cursor: pointer; display: inline-block; }
-  details.token-form[open] { text-align: left; }
-  details.token-form[open] summary { display: block; text-align: center; }
-  .token-form input { margin-top: 0.7rem; }
-  .token-form button { margin-top: 0.6rem; }
+  .fine a {
+    color: var(--rust);
+    font-weight: 700;
+  }
+  details.token-form summary {
+    cursor: pointer;
+    display: inline-block;
+  }
+  details.token-form[open] {
+    text-align: left;
+  }
+  details.token-form[open] summary {
+    display: block;
+    text-align: center;
+  }
+  .token-form input {
+    margin-top: 0.7rem;
+  }
+  .token-form button {
+    margin-top: 0.6rem;
+  }
 
   .demo-link {
     display: block;
@@ -355,14 +463,32 @@ const name = profile?.name || profile?.username || "stranger";
     border: 2px solid var(--ink-soft);
     border-radius: 3px;
     background: rgba(255, 255, 255, 0.18);
-    transition: background 0.15s ease, transform 0.08s ease;
+    transition:
+      background 0.15s ease,
+      transform 0.08s ease;
   }
-  .demo-link:hover { background: rgba(255, 255, 255, 0.35); transform: translateY(-1px); }
-  .demo-title { display: block; font-family: var(--font-display); font-size: 1.05rem; color: var(--ink); }
-  .demo-sub { display: block; font-family: var(--font-type); font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.15rem; }
+  .demo-link:hover {
+    background: rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+  }
+  .demo-title {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    color: var(--ink);
+  }
+  .demo-sub {
+    display: block;
+    font-family: var(--font-type);
+    font-size: 0.74rem;
+    color: var(--ink-soft);
+    margin-top: 0.15rem;
+  }
 
   /* signed-in: the bounty count is the headline */
-  .bounty { margin: 0 0 1.2rem; }
+  .bounty {
+    margin: 0 0 1.2rem;
+  }
   .bounty b {
     display: block;
     font-family: var(--font-display);
@@ -378,9 +504,21 @@ const name = profile?.name || profile?.username || "stranger";
     text-transform: uppercase;
     color: var(--ink-soft);
   }
-  .draw { display: block; font-size: 1.2rem; padding: 0.9rem 1.1rem; }
-  .alt { font-family: var(--font-type); font-size: 0.78rem; color: var(--ink-soft); margin: 0.9rem 0 0; }
-  .alt a { color: var(--rust); font-weight: 700; }
+  .draw {
+    display: block;
+    font-size: 1.2rem;
+    padding: 0.9rem 1.1rem;
+  }
+  .alt {
+    font-family: var(--font-type);
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+    margin: 0.9rem 0 0;
+  }
+  .alt a {
+    color: var(--rust);
+    font-weight: 700;
+  }
 
   .stamp {
     position: absolute;
@@ -408,21 +546,45 @@ const name = profile?.name || profile?.username || "stranger";
   }
 
   /* staggered entrance */
-  .reveal { animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
-  .r1 { animation-delay: 0.05s; }
-  .r2 { animation-delay: 0.2s; }
-  .r3 { animation-delay: 0.35s; }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(22px); }
-    to { opacity: 1; }
+  .reveal {
+    animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
-  .notice.reveal { animation-name: nail-up; }
+  .r1 {
+    animation-delay: 0.05s;
+  }
+  .r2 {
+    animation-delay: 0.2s;
+  }
+  .r3 {
+    animation-delay: 0.35s;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .notice.reveal {
+    animation-name: nail-up;
+  }
   @keyframes nail-up {
-    from { opacity: 0; transform: translateY(22px) rotate(-3deg); }
-    to { opacity: 1; transform: rotate(-0.8deg); }
+    from {
+      opacity: 0;
+      transform: translateY(22px) rotate(-3deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-0.8deg);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .mini-cylinder, .reveal { animation: none; }
+    .mini-cylinder,
+    .reveal {
+      animation: none;
+    }
   }
 </style>

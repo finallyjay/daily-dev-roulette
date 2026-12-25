@@ -70,7 +70,10 @@ const ogImage = new URL("/og-image.png", origin).href;
   </head>
   <body>
     <header class="topbar">
-      <a href="/" class="brand"><img src="/favicon.svg" alt="" width="26" height="26" />daily.dev Roulette</a>
+      <a href="/" class="brand">
+        <img src="/favicon.svg" alt="" width="26" height="26" />
+        daily.dev Roulette
+      </a>
       <div class="user">
         {profile ? (
           <>
@@ -78,16 +81,27 @@ const ogImage = new URL("/og-image.png", origin).href;
               {profile.image && (
                 <img src={profile.image} alt="" referrerpolicy="no-referrer" id="avatar-img" />
               )}
-              <span class="avatar-fallback" id="avatar-fallback" class:list={[{ hidden: !!profile.image }]}>
+              <span
+                class="avatar-fallback"
+                id="avatar-fallback"
+                class:list={[{ hidden: !!profile.image }]}
+              >
                 {(profile.name || profile.username || "?").charAt(0).toUpperCase()}
               </span>
             </span>
             <span class="uname">{profile.name || profile.username || "you"}</span>
-            <button class="signout" id="signout-btn">Sign out</button>
+            <button class="signout" id="signout-btn">
+              Sign out
+            </button>
           </>
         ) : oauthEnabled() ? (
           <a href="/api/auth/login" class="header-signin" id="header-signin">
-            <img src="/brand/daily-dev-signin-white-rounded.svg" alt="Sign in with daily.dev" width="205" height="40" />
+            <img
+              src="/brand/daily-dev-signin-white-rounded.svg"
+              alt="Sign in with daily.dev"
+              width="205"
+              height="40"
+            />
           </a>
         ) : (
           <span class="muted">not signed in</span>
@@ -102,11 +116,15 @@ const ogImage = new URL("/og-image.png", origin).href;
       <span class="foot-credit">
         Rustled up by
         <a href="https://github.com/finallyjay" target="_blank" rel="noopener me">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.13 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.11.16 1.93.08 2.13.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+          </svg>
           @finallyjay
         </a>
       </span>
-      <span class="foot-sep" aria-hidden="true">·</span>
+      <span class="foot-sep" aria-hidden="true">
+        ·
+      </span>
       <a href="https://github.com/finallyjay/daily-dev-roulette" target="_blank" rel="noopener">
         Source on GitHub ↗
       </a>
@@ -122,7 +140,9 @@ const ogImage = new URL("/og-image.png", origin).href;
       const btn = document.getElementById("signout-btn");
       btn?.addEventListener("click", async () => {
         await fetch("/api/auth", { method: "DELETE" });
-        try { localStorage.removeItem("ddr_progress"); } catch {}
+        try {
+          localStorage.removeItem("ddr_progress");
+        } catch {}
         window.location.href = "/";
       });
     </script>
